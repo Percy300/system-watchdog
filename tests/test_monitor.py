@@ -9,7 +9,7 @@ def reset_alert_state():
     last_alert_times.clear()
 
 
-@patch("watchdog.config.DISCORD_WEBHOOK_URL", "https://discord.com/api/webhooks/mock_url")
+@patch("watchdog.monitor.DISCORD_WEBHOOK_URL", "https://discord.com/api/webhooks/mock_url")
 def test_send_alert_fires_webhook_successfully():
     """Verify that an unthrottled alert sends a POST request to Discord."""
     with patch("watchdog.monitor.requests.post") as mock_post:
@@ -20,7 +20,7 @@ def test_send_alert_fires_webhook_successfully():
         assert mock_post.call_count == 1
 
 
-@patch("watchdog.config.DISCORD_WEBHOOK_URL", "https://discord.com/api/webhooks/mock_url")
+@patch("watchdog.monitor.DISCORD_WEBHOOK_URL", "https://discord.com/api/webhooks/mock_url")
 def test_send_alert_cooldown_throttling():
     """Verify that a second alert for the same resource is throttled during cooldown."""
     with patch("watchdog.monitor.requests.post") as mock_post:
