@@ -123,3 +123,18 @@ Check status and live logs:
 Bash
 sudo systemctl status watchdog
 journalctl -u watchdog.service -f
+
+
+Docker Deployment
+
+Run System Watchdog in an isolated container with Docker Compose:
+
+```bash
+1. Configure your webhook in .env
+cp .env.example .env
+
+2. Build and launch in background
+docker compose up -d --build
+
+3. View live logs
+docker compose logs -f

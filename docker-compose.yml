@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  watchdog:
+    build: .
+    container_name: system-watchdog
+    restart: always
+    env_file:
+      - .env
+    # Host pid mode allows psutil inside Docker to accurately inspect the HOST machine's resource usage
+    pid: host
