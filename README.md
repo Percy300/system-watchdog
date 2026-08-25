@@ -87,3 +87,39 @@ pytest
 
 Security
 Sensitive configuration keys, credentials, and live webhook URLs are strictly separated from source control using .env and guarded by .gitignore. Always refer to .env.example when provisioning new deployments.
+
+---
+
+24/7 Service Deployment (Linux systemd)
+
+To run System Watchdog continuously in the background on a Linux server or cloud VM (and auto-restart on system reboots), configure it as a `systemd` service:
+
+1. Create a systemd unit file:
+   ```bash
+   sudo nano /etc/systemd/system/watchdog.service
+
+Paste the service Configuration (Replace youruser and paths with your host server details):
+[Unit]
+Description=System Watchdog Resource Monitor
+After=network.target
+
+[Service]
+Type=simple
+User=youruser
+WorkingDirectory=/home/youruser/system-watchdog
+ExecStart=/home/youruser/system-watchdog/.venv/bin/python -m src.watchdog.monitor
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+2. Enable and start the service:
+Bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now watchdog
+
+Check status and live logs:
+Bash
+sudo systemctl status watchdog
+journalctl -u watchdog.service -f
