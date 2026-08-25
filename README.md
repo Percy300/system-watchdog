@@ -2,6 +2,7 @@
 
 A lightweight, production-ready Python background utility that monitors host system resource utilization (CPU, RAM, Disk) in real-time and dispatches alerts to Discord via webhooks when user-defined thresholds are breached.
 
+[![Run Unit Tests](https://github.com/Percy300/system-watchdog/actions/workflows/test.yml/badge.svg)](https://github.com/Percy300/system-watchdog/actions/workflows/test.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
